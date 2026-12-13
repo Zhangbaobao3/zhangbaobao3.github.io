@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>旅行 on Life &amp; Notes</title>
+		<link>http://localhost:1313/categories/%E6%97%85%E8%A1%8C/</link>
+		<description>Recent content in 旅行 on Life &amp; Notes</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/categories/%E6%97%85%E8%A1%8C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>探索世界的开始</title>
+				<link>http://localhost:1313/posts/travel/</link>
+				<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/travel/</guid>
+				<description>&lt;p&gt;每一次旅行，都是一次新的发现。&lt;/p&gt;&#xA;&lt;p&gt;我希望用文字和照片记录旅途中的风景。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

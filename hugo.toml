@@ -1,0 +1,25 @@
+baseURL = "https://Zhangbaobao3.github.io/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "Life & Notes"
+theme = "ananke"
+
+[params]
+  description = "记录生活，分享知识，探索世界。"
+  author = "Life & Notes"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    pageRef = "/"
+    weight = 1
+
+  [[menu.main]]
+    name = "博客"
+    pageRef = "/posts"
+    weight = 2
+
+  [[menu.main]]
+    name = "关于我"
+    pageRef = "/about"
+    weight = 3
