@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+</head>
+
+<body>
+
+  <!-- 自定义模板测试标记 -->
+  <div style="background:red;color:white;padding:15px;text-align:center;">
+    我的自定义博客列表模板正在运行！
+  </div>
+
+  <!-- 导航栏 -->
+  <header class="navbar">
+    <a class="logo" href="{{ "/" | relURL }}">
+      LIFE & NOTES.
+    </a>
+
+    <nav>
+      <a href="{{ "/" | relURL }}">首页</a>
+      <a href="{{ "posts/" | relURL }}">博客</a>
+      <a href="{{ "about/" | relURL }}">关于我</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+
+    <section class="blog-heading">
+      <p class="eyebrow">MY JOURNAL</p>
+      <h1>博客文章</h1>
+      <p>记录生活，分享知识，探索世界。</p>
+    </section>
+
+    <!-- 分类导航 -->
+    <section class="blog-categories">
+      <a href="{{ "posts/" | relURL }}">全部文章</a>
+
+      {{ range .Site.Taxonomies.categories }}
+        <a href="{{ .Page.RelPermalink }}">
+          {{ .Page.Title }}
+        </a>
+      {{ end }}
+    </section>
+
+    <!-- 文章列表 -->
+    <section class="blog-list">
+
+      {{ $posts := where site.RegularPages "Section" "posts" }}
+      {{ $posts = sort $posts "Date" "desc" }}
+
+      {{ range $posts }}
+
+        <article class="blog-card">
+
+          {{ with .Params.image }}
+            <a class="blog-card-image" href="{{ $.RelPermalink }}">
+              <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+            </a>
+          {{ end }}
+
+          <div class="blog-card-content">
+
+            <div class="blog-meta">
+              <time>{{ .Date.Format "2006-01-02" }}</time>
+
+              {{ range .Params.categories }}
+                <span>{{ . }}</span>
+              {{ end }}
+            </div>
+
+            <h2>
+              <a href="{{ .RelPermalink }}">
+                {{ .Title }}
+              </a>
+            </h2>
+
+            <p>{{ .Summary }}</p>
+
+            <a class="read-more" href="{{ .RelPermalink }}">
+              阅读全文 →
+            </a>
+
+          </div>
+        </article>
+
+      {{ else }}
+        <p>暂时还没有文章，敬请期待。</p>
+      {{ end }}
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© {{ now.Year }} LIFE & NOTES.</p>
+    <p>记录生活，分享知识，探索世界。</p>
+  </footer>
+
+</body>
+</html>

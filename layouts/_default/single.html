@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+
+  <meta name="description" content="{{ .Summary }}">
+
+  <link rel="stylesheet"
+        href="{{ "css/custom.css" | relURL }}">
+</head>
+
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <a class="logo" href="{{ "/" | relURL }}">
+      LIFE & NOTES.
+    </a>
+
+    <nav>
+      <a href="{{ "/" | relURL }}">首页</a>
+      <a href="{{ "posts/" | relURL }}">博客</a>
+      <a href="{{ "about/" | relURL }}">关于我</a>
+    </nav>
+  </header>
+
+  <!-- 文章主体 -->
+  <main class="article-container">
+
+    <article>
+
+      <div class="article-meta">
+        {{ with .Params.categories }}
+          {{ range . }}
+            <span class="article-category">{{ . }}</span>
+          {{ end }}
+        {{ end }}
+
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+      </div>
+
+      <h1 class="article-title">{{ .Title }}</h1>
+
+      <p class="article-description">
+        {{ .Description | default .Summary }}
+      </p>
+
+      <div class="article-content">
+        {{ .Content }}
+      </div>
+
+    </article>
+
+    <!-- 上一篇和下一篇 -->
+    <div class="article-navigation">
+
+      <div>
+        {{ with .PrevInSection }}
+          <span>上一篇</span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </div>
+
+      <div class="next-article">
+        {{ with .NextInSection }}
+          <span>下一篇</span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </div>
+
+    </div>
+
+    <a class="back-home" href="{{ "/" | relURL }}">
+      ← 返回首页
+    </a>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>© {{ now.Year }} LIFE & NOTES.</p>
+    <p>记录生活，分享知识，探索世界。</p>
+  </footer>
+
+</body>
+</html>

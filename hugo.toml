@@ -1,5 +1,4 @@
-baseURL = "https://Zhangbaobao3.github.io/"
-languageCode = "zh-cn"
+baseURL = "https://zhangbaobao3.github.io/"
 defaultContentLanguage = "zh-cn"
 title = "Life & Notes"
 theme = "ananke"
@@ -8,7 +7,12 @@ theme = "ananke"
   description = "记录生活，分享知识，探索世界。"
   author = "Life & Notes"
 
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
 [menu]
+
   [[menu.main]]
     name = "首页"
     pageRef = "/"
