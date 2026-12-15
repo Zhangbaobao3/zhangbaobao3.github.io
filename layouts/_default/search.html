@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章搜索 | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="{{ "/" | relURL }}">
+      LIFE & NOTES.
+    </a>
+
+    <nav>
+  <a href="{{ "/" | relURL }}">首页</a>
+  <a href="{{ "posts/" | relURL }}">博客</a>
+  <a href="{{ "search/" | relURL }}">搜索</a>
+  <a href="{{ "about/" | relURL }}">关于我</a>
+</nav>
+
+  </header>
+
+  <main class="blog-container">
+
+    <section class="blog-heading">
+      <p class="eyebrow">SEARCH</p>
+      <h1>搜索文章</h1>
+      <p>寻找你感兴趣的内容。</p>
+    </section>
+
+    <section class="search-section">
+
+      <input
+        type="search"
+        id="search-input"
+        placeholder="输入关键词，例如：生活、旅行、Hugo..."
+        autocomplete="off"
+      >
+
+      <div id="search-results" aria-live="polite">
+        <p>输入关键词，开始搜索。</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© {{ now.Year }} LIFE & NOTES.</p>
+    <p>记录生活，分享知识，探索世界。</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("search-input");
+    const resultsContainer = document.getElementById("search-results");
+
+    let searchData = [];
+
+    fetch("{{ "index.json" | relURL }}")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("搜索数据加载失败");
+        }
+        return response.json();
+      })
+      .then(data => {
+        searchData = data;
+      })
+      .catch(error => {
+        resultsContainer.textContent = error.message;
+      });
+
+    searchInput.addEventListener("input", function () {
+      const keyword = this.value.trim().toLowerCase();
+
+      resultsContainer.innerHTML = "";
+
+      if (!keyword) {
+        resultsContainer.textContent = "输入关键词，开始搜索。";
+        return;
+      }
+
+      const results = searchData.filter(post => {
+        const text = (
+          post.title + " " +
+          post.summary + " " +
+          post.content
+        ).toLowerCase();
+
+        return text.includes(keyword);
+      });
+
+      const countMessage = document.createElement("p");
+
+countMessage.textContent = `找到 ${results.length} 篇相关文章`;
+
+resultsContainer.appendChild(countMessage);
+
+if (results.length === 0) {
+  const emptyMessage = document.createElement("p");
+  emptyMessage.textContent = "没有找到相关文章，试试其他关键词吧。";
+  resultsContainer.appendChild(emptyMessage);
+  return;
+}
+
+      results.forEach(post => {
+        const article = document.createElement("article");
+        article.className = "blog-card";
+
+        const heading = document.createElement("h2");
+        const link = document.createElement("a");
+
+        link.href = post.permalink;
+        link.textContent = post.title;
+
+        heading.appendChild(link);
+
+        const summary = document.createElement("p");
+        summary.textContent = post.summary;
+
+        article.appendChild(heading);
+        article.appendChild(summary);
+
+        resultsContainer.appendChild(article);
+      });
+    });
+  </script>
+
+</body>
+</html>

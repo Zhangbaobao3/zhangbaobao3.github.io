@@ -27,3 +27,6 @@ theme = "ananke"
     name = "关于我"
     pageRef = "/about"
     weight = 3
+
+    [outputs]
+  home = ["HTML", "JSON"]

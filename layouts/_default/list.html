@@ -10,10 +10,7 @@
 
 <body>
 
-  <!-- 自定义模板测试标记 -->
-  <div style="background:red;color:white;padding:15px;text-align:center;">
-    我的自定义博客列表模板正在运行！
-  </div>
+  
 
   <!-- 导航栏 -->
   <header class="navbar">
@@ -22,17 +19,19 @@
     </a>
 
     <nav>
-      <a href="{{ "/" | relURL }}">首页</a>
-      <a href="{{ "posts/" | relURL }}">博客</a>
-      <a href="{{ "about/" | relURL }}">关于我</a>
-    </nav>
+  <a href="{{ "/" | relURL }}">首页</a>
+  <a href="{{ "posts/" | relURL }}">博客</a>
+  <a href="{{ "search/" | relURL }}">搜索</a>
+  <a href="{{ "about/" | relURL }}">关于我</a>
+</nav>
+
   </header>
 
   <main class="blog-container">
 
     <section class="blog-heading">
       <p class="eyebrow">MY JOURNAL</p>
-      <h1>博客文章</h1>
+      <h1>{{ .Title }}</h1>
       <p>记录生活，分享知识，探索世界。</p>
     </section>
 
@@ -50,8 +49,13 @@
     <!-- 文章列表 -->
     <section class="blog-list">
 
-      {{ $posts := where site.RegularPages "Section" "posts" }}
-      {{ $posts = sort $posts "Date" "desc" }}
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+
+    {{ if eq .Kind "term" }}
+    {{ $posts = .Pages }}
+    {{ end }}
+
+{{ $posts = sort $posts "Date" "desc" }}
 
       {{ range $posts }}
 
