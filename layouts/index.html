@@ -18,8 +18,9 @@
   <!-- 网站导航栏 -->
   <header class="navbar">
     <a class="logo" href="{{ "/" | relURL }}">
-      LIFE & NOTES.
-    </a>
+  <img src="{{ "images/logo.jpg" | relURL }}" alt="Life & Notes">
+  <span>LIFE & NOTES.</span>
+</a>
 
    <nav>
   <a href="{{ "/" | relURL }}">首页</a>
@@ -60,33 +61,41 @@
 
       <div class="category-grid">
 
-        <a class="category-card life"
-           href="{{ "categories/生活/" | relURL }}">
-          <span>01 / LIFESTYLE</span>
-          <h3>生活记录</h3>
-          <p>记录日常中的小美好。</p>
-        </a>
+       <div class="category-grid">
 
-        <a class="category-card travel"
-           href="{{ "categories/旅行/" | relURL }}">
-          <span>02 / TRAVEL</span>
-          <h3>旅行见闻</h3>
-          <p>探索世界，发现新的风景。</p>
-        </a>
+  <a class="category-card life"
+     href="{{ "categories/生活/" | relURL }}">
+    <img src="{{ "images/life.jpg" | relURL }}" alt="生活图标">
+    <span>01 / LIFESTYLE</span>
+    <h3>生活记录</h3>
+    <p>记录日常中的小美好。</p>
+  </a>
 
-        <a class="category-card reading"
-           href="{{ "categories/阅读/" | relURL }}">
-          <span>03 / READING</span>
-          <h3>阅读思考</h3>
-          <p>记录书籍、灵感与思考。</p>
-        </a>
+  <a class="category-card travel"
+     href="{{ "categories/旅行/" | relURL }}">
+    <img src="{{ "images/travel.jpg" | relURL }}" alt="旅行图标">
+    <span>02 / TRAVEL</span>
+    <h3>旅行见闻</h3>
+    <p>探索世界，发现新的风景。</p>
+  </a>
 
-        <a class="category-card technology"
-           href="{{ "categories/技术/" | relURL }}">
-          <span>04 / TECHNOLOGY</span>
-          <h3>技术学习</h3>
-          <p>记录学习与成长的过程。</p>
-        </a>
+  <a class="category-card reading"
+     href="{{ "categories/阅读/" | relURL }}">
+    <img src="{{ "images/logo.jpg" | relURL }}" alt="阅读图标">
+    <span>03 / READING</span>
+    <h3>阅读思考</h3>
+    <p>记录书籍、灵感与思考。</p>
+  </a>
+
+  <a class="category-card technology"
+     href="{{ "categories/技术/" | relURL }}">
+    <img src="{{ "images/technology.jpg" | relURL }}" alt="技术图标">
+    <span>04 / TECHNOLOGY</span>
+    <h3>技术学习</h3>
+    <p>记录学习与成长的过程。</p>
+  </a>
+
+</div>
 
       </div>
     </section>
