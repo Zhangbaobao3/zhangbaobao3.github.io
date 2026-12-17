@@ -47,9 +47,11 @@
 
       <h1 class="article-title">{{ .Title }}</h1>
 
-      <p class="article-description">
-        {{ .Description | default .Summary }}
-      </p>
+      {{ if ne .File.ContentBaseName "about" }}
+  <p class="article-description">
+    {{ .Description | default .Summary }}
+  </p>
+{{ end }}
 
       {{ if eq .File.ContentBaseName "about" }}
 <div class="article-content about-content">
