@@ -848,3 +848,33 @@ a {
   border-radius: 12px;
   margin-bottom: 18px;
 }
+/* =========================
+   关于我页面专属标题样式
+========================= */
+
+.about-content h2 {
+  font-size: 27px;
+  font-weight: 700;
+  color: #536b62;
+  margin-top: 42px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8e5df;
+}
+
+.about-content h3 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #92724f;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 4px solid #9a7957;
+  line-height: 1.6;
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 16px;
+}

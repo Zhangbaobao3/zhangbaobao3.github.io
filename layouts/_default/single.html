@@ -51,9 +51,15 @@
         {{ .Description | default .Summary }}
       </p>
 
-      <div class="article-content">
-        {{ .Content }}
-      </div>
+      {{ if eq .File.ContentBaseName "about" }}
+<div class="article-content about-content">
+  {{ .Content }}
+</div>
+{{ else }}
+<div class="article-content">
+  {{ .Content }}
+</div>
+{{ end }}
 
     </article>
 
