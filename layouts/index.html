@@ -6,11 +6,9 @@
 
   <title>{{ .Site.Title }}</title>
 
-  <meta name="description"
-        content="{{ .Site.Params.description }}">
+  <meta name="description" content="{{ .Site.Params.description }}">
 
-  <link rel="stylesheet"
-        href="{{ "css/custom.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
 </head>
 
 <body>
@@ -18,90 +16,79 @@
   <!-- 网站导航栏 -->
   <header class="navbar">
     <a class="logo" href="{{ "/" | relURL }}">
-  <img src="{{ "images/logo.jpg" | relURL }}" alt="Life & Notes">
-  <span>LIFE & NOTES.</span>
-</a>
+      <img src="{{ "images/logo.jpg" | relURL }}" alt="Life & Notes">
+      <span>LIFE & NOTES.</span>
+    </a>
 
-   <nav>
-  <a href="{{ "/" | relURL }}">首页</a>
-  <a href="{{ "posts/" | relURL }}">博客</a>
-  <a href="{{ "search/" | relURL }}">搜索</a>
-  <a href="{{ "about/" | relURL }}">关于我</a>
-</nav>
- 
+    <nav>
+      <a href="{{ "/" | relURL }}">首页</a>
+      <a href="{{ "posts/" | relURL }}">博客</a>
+      <a href="{{ "search/" | relURL }}">搜索</a>
+      <a href="{{ "about/" | relURL }}">关于我</a>
+    </nav>
   </header>
 
   <main>
 
     <!-- 首页欢迎区域 -->
     <section class="hero">
-  <p class="eyebrow">WELCOME TO LIFE & NOTES</p>
+      <p class="eyebrow">WELCOME TO LIFE & NOTES</p>
 
-  <h1>记录生活，<br>探索世界。</h1>
+      <h1>记录生活，<br>探索世界。</h1>
 
-  <p class="intro">
-    生活不止眼前的风景，还有一路上的思考与发现。
-    在这里记录日常、分享旅行、阅读感悟与技术探索，
-    收藏每一个值得回味的瞬间。
-  </p>
+      <p class="intro">
+        记录日常、旅行、阅读与技术探索，
+        收藏生活中每一个值得回味的瞬间。
+      </p>
 
-  <p class="hero-quote">
-    LIFE IS A JOURNEY. MAKE EVERY MOMENT COUNT.
-  </p>
+      <a class="primary-button" href="{{ "posts/" | relURL }}">
+        开始阅读 →
+      </a>
+    </section>
 
-  <a class="primary-button"
-     href="{{ "posts/" | relURL }}">
-    开始阅读 →
-  </a>
-</section>
-
-    <!-- 内容分类 -->
+    <!-- 四个内容分类 -->
     <section class="categories">
       <div class="section-heading">
         <div>
           <p class="eyebrow">A LITTLE WORLD OF MINE</p>
-<h2>生活的不同切面</h2>
-<p>从日常点滴到远方风景，从书本知识到技术探索。</p>
+          <h2>生活的不同切面</h2>
+          <p>从日常点滴到远方风景，从书本知识到技术探索。</p>
         </div>
       </div>
 
       <div class="category-grid">
 
-       <div class="category-grid">
+        <a class="category-card life"
+           href="{{ "categories/生活/" | relURL }}">
+          <img src="{{ "images/life.jpg" | relURL }}" alt="生活记录">
+          <span>01 / LIFESTYLE</span>
+          <h3>生活记录</h3>
+          <p>记录日常中的小美好。</p>
+        </a>
 
-  <a class="category-card life"
-     href="{{ "categories/生活/" | relURL }}">
-    <img src="{{ "images/life.jpg" | relURL }}" alt="生活图标">
-    <span>01 / LIFESTYLE</span>
-    <h3>生活记录</h3>
-    <p>记录日常中的小美好。</p>
-  </a>
+        <a class="category-card travel"
+           href="{{ "categories/旅行/" | relURL }}">
+          <img src="{{ "images/travel.jpg" | relURL }}" alt="旅行见闻">
+          <span>02 / TRAVEL</span>
+          <h3>旅行见闻</h3>
+          <p>探索世界，发现新的风景。</p>
+        </a>
 
-  <a class="category-card travel"
-     href="{{ "categories/旅行/" | relURL }}">
-    <img src="{{ "images/travel.jpg" | relURL }}" alt="旅行图标">
-    <span>02 / TRAVEL</span>
-    <h3>旅行见闻</h3>
-    <p>探索世界，发现新的风景。</p>
-  </a>
+        <a class="category-card reading"
+           href="{{ "categories/阅读/" | relURL }}">
+          <img src="{{ "images/logo.jpg" | relURL }}" alt="阅读思考">
+          <span>03 / READING</span>
+          <h3>阅读思考</h3>
+          <p>记录书籍、灵感与思考。</p>
+        </a>
 
-  <a class="category-card reading"
-     href="{{ "categories/阅读/" | relURL }}">
-    <img src="{{ "images/logo.jpg" | relURL }}" alt="阅读图标">
-    <span>03 / READING</span>
-    <h3>阅读思考</h3>
-    <p>记录书籍、灵感与思考。</p>
-  </a>
-
-  <a class="category-card technology"
-     href="{{ "categories/技术/" | relURL }}">
-    <img src="{{ "images/technology.jpg" | relURL }}" alt="技术图标">
-    <span>04 / TECHNOLOGY</span>
-    <h3>技术学习</h3>
-    <p>记录学习与成长的过程。</p>
-  </a>
-
-</div>
+        <a class="category-card technology"
+           href="{{ "categories/技术/" | relURL }}">
+          <img src="{{ "images/technology.jpg" | relURL }}" alt="技术学习">
+          <span>04 / TECHNOLOGY</span>
+          <h3>技术学习</h3>
+          <p>记录学习与成长的过程。</p>
+        </a>
 
       </div>
     </section>
@@ -113,11 +100,15 @@
           <p class="eyebrow">LATEST STORIES</p>
           <h2>最近的文章</h2>
         </div>
+
         <a href="{{ "posts/" | relURL }}">查看全部 →</a>
       </div>
 
       <div class="post-list">
-        {{ range first 5 (where .Site.RegularPages "Section" "posts") }}
+        {{ $posts := where site.RegularPages "Section" "posts" }}
+        {{ $posts = sort $posts "Date" "desc" }}
+
+        {{ range first 5 $posts }}
           <article class="post-item">
             <div>
               <time>{{ .Date.Format "2006-01-02" }}</time>
@@ -126,6 +117,7 @@
               </h3>
               <p>{{ .Summary }}</p>
             </div>
+
             <a class="read-more" href="{{ .RelPermalink }}">阅读 →</a>
           </article>
         {{ else }}
