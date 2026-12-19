@@ -56,9 +56,11 @@
     {{ $posts = .Pages }}
     {{ end }}
 
-{{ $posts = sort $posts "Date" "desc" }}
+    {{ $posts = sort $posts "Date" "desc" }}
 
-      {{ range $posts }}
+    {{ $paginator := .Paginate $posts 8 }}
+
+    {{ range $paginator.Pages }}
 
         <article class="blog-card">
 
@@ -98,6 +100,23 @@
       {{ end }}
 
     </section>
+    
+    <!-- 分页导航 -->
+    <nav class="pagination">
+
+      {{ if $paginator.HasPrev }}
+        <a href="{{ $paginator.Prev.URL }}">← 上一页</a>
+      {{ end }}
+
+      <span>
+        第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 页
+      </span>
+
+      {{ if $paginator.HasNext }}
+        <a href="{{ $paginator.Next.URL }}">下一页 →</a>
+      {{ end }}
+
+    </nav>
 
   </main>
 

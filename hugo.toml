@@ -30,3 +30,6 @@ theme = "ananke"
 
     [outputs]
   home = ["HTML", "JSON"]
+
+  [pagination]
+  pagerSize = 8
