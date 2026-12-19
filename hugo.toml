@@ -11,6 +11,12 @@ theme = "ananke"
   category = "categories"
   tag = "tags"
 
+[outputs]
+  home = ["HTML", "JSON"]
+
+[pagination]
+  pagerSize = 8
+
 [menu]
 
   [[menu.main]]
@@ -27,9 +33,3 @@ theme = "ananke"
     name = "关于我"
     pageRef = "/about"
     weight = 3
-
-    [outputs]
-  home = ["HTML", "JSON"]
-
-  [pagination]
-  pagerSize = 8
