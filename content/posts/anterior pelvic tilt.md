@@ -1,7 +1,6 @@
-markdown
 +++
 title = "我的骨盆前倾"
-date = 2026-12-19
+date = 2026-12-20
 draft = false
 description = "记录我曾经的骨盆前倾。"
 categories = ["生活"]
